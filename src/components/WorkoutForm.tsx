@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react'
+import { STUDIO_LOCATIONS } from '../data/studioLocations'
 import type { AttendanceStatus, Workout } from '../types/workout'
 import { Pressable } from './ui/Pressable'
 
@@ -6,8 +7,6 @@ const CLASS_TYPES = [
   'Signature50: Full Body',
   'Power30: Core + Lower Body',
 ]
-
-const LOCATIONS = ['Woodland Hills', 'Costa Mesa']
 
 const MUSCLE_OPTIONS = [
   'Hamstrings',
@@ -57,7 +56,7 @@ export function WorkoutForm({
   )
   const [instructor, setInstructor] = useState(initial?.instructor ?? '')
   const [location, setLocation] = useState(
-    initial?.location ?? LOCATIONS[0],
+    initial?.location ?? STUDIO_LOCATIONS[0],
   )
   const [muscleFocus, setMuscleFocus] = useState<string[]>(
     initial?.muscleFocus ?? [],
@@ -107,24 +106,25 @@ export function WorkoutForm({
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
-      <div className="grid grid-cols-2 gap-3">
-        <label className="block text-sm">
+      {/* Stacked on phones — side-by-side date/time inputs overlap native pickers. */}
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <label className="block min-w-0 text-sm">
           <span className="mb-1.5 block font-medium text-berry">Date</span>
           <input
             type="date"
             value={date}
             onChange={(e) => setDate(e.target.value)}
-            className="touch-target w-full rounded-2xl border border-blush bg-white px-3 text-berry"
+            className="touch-target box-border w-full max-w-full min-w-0 rounded-2xl border border-blush bg-white px-3 text-berry"
             required
           />
         </label>
-        <label className="block text-sm">
+        <label className="block min-w-0 text-sm">
           <span className="mb-1.5 block font-medium text-berry">Start time</span>
           <input
             type="time"
             value={startTime}
             onChange={(e) => setStartTime(e.target.value)}
-            className="touch-target w-full rounded-2xl border border-blush bg-white px-3 text-berry"
+            className="touch-target box-border w-full max-w-full min-w-0 rounded-2xl border border-blush bg-white px-3 text-berry"
             required
           />
         </label>
@@ -148,8 +148,8 @@ export function WorkoutForm({
         </select>
       </label>
 
-      <div className="grid grid-cols-2 gap-3">
-        <label className="block text-sm">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <label className="block min-w-0 text-sm">
           <span className="mb-1.5 block font-medium text-berry">Duration</span>
           <input
             type="number"
@@ -157,17 +157,17 @@ export function WorkoutForm({
             max={90}
             value={durationMinutes}
             onChange={(e) => setDurationMinutes(Number(e.target.value))}
-            className="touch-target w-full rounded-2xl border border-blush bg-white px-3 text-berry"
+            className="touch-target box-border w-full max-w-full min-w-0 rounded-2xl border border-blush bg-white px-3 text-berry"
           />
         </label>
-        <label className="block text-sm">
+        <label className="block min-w-0 text-sm">
           <span className="mb-1.5 block font-medium text-berry">Status</span>
           <select
             value={attendanceStatus}
             onChange={(e) =>
               setAttendanceStatus(e.target.value as AttendanceStatus)
             }
-            className="touch-target w-full rounded-2xl border border-blush bg-white px-3 text-berry"
+            className="touch-target box-border w-full max-w-full min-w-0 rounded-2xl border border-blush bg-white px-3 text-berry"
           >
             {STATUS_OPTIONS.map((status) => (
               <option key={status} value={status}>
@@ -197,7 +197,7 @@ export function WorkoutForm({
           onChange={(e) => setLocation(e.target.value)}
           className="touch-target w-full rounded-2xl border border-blush bg-white px-3 text-berry"
         >
-          {LOCATIONS.map((studio) => (
+          {STUDIO_LOCATIONS.map((studio) => (
             <option key={studio} value={studio}>
               {studio}
             </option>
